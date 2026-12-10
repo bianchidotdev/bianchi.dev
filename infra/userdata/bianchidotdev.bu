@@ -1,0 +1,49 @@
+variant: fcos
+version: 1.7.0
+passwd:
+  users:
+    - name: core
+      ssh_authorized_keys:
+        - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOxN58yRjg+8PNAcgCQzM26K9LLf8nH4J1PEqzXLGhQ5
+storage:
+  directories:
+    - path: /etc/bonkyos/server-autorebase
+      mode: 0754
+systemd:
+  units:
+    - name: bonkyos-unsigned-autorebase.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=bonkyos Server autorebase to unsigned OCI and reboot
+        ConditionPathExists=!/etc/bonkyos/server-autorebase/unverified
+        ConditionPathExists=!/etc/bonkyos/server-autorebase/signed
+        After=network-online.target
+        Wants=network-online.target
+        [Service]
+        Type=oneshot
+        StandardOutput=journal+console
+        ExecStart=/usr/bin/bootc switch ghcr.io/bianchidotdev/bonkyos:ucore
+        ExecStart=/usr/bin/touch /etc/bonkyos/server-autorebase/unverified
+        ExecStart=/usr/bin/systemctl disable bonkyos-unsigned-autorebase.service
+        ExecStart=/usr/bin/systemctl reboot
+        [Install]
+        WantedBy=multi-user.target
+    - name: bonkyos-signed-autorebase.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=bonkyos Server autorebase to signed OCI and reboot
+        ConditionPathExists=/etc/bonkyos/server-autorebase/unverified
+        ConditionPathExists=!/etc/bonkyos/server-autorebase/signed
+        After=network-online.target
+        Wants=network-online.target
+        [Service]
+        Type=oneshot
+        StandardOutput=journal+console
+        ExecStart=/usr/bin/bootc switch --enforce-container-sigpolicy ghcr.io/bianchidotdev/bonkyos:ucore
+        ExecStart=/usr/bin/touch /etc/bonkyos/server-autorebase/signed
+        ExecStart=/usr/bin/systemctl disable bonkyos-signed-autorebase.service
+        ExecStart=/usr/bin/systemctl reboot
+        [Install]
+        WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+name: bianchidotdev
+description: Personal digital infrastructure
+runtime:
+  name: bun
+  options:
+    packagemanager: bun
+config:
