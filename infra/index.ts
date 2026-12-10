@@ -116,33 +116,19 @@ const digitaloceanResources = async (_config: pulumi.Config) => {
         },
       ],
       outboundRules: [
+        // Allow all outbound traffic
         {
           protocol: "tcp",
-          portRange: "53",
+          portRange: "1-65535",
           destinationAddresses: ["0.0.0.0/0", "::/0"],
         },
         {
           protocol: "udp",
-          portRange: "53",
+          portRange: "1-65535",
           destinationAddresses: ["0.0.0.0/0", "::/0"],
         },
         {
           protocol: "icmp",
-          destinationAddresses: ["0.0.0.0/0", "::/0"],
-        },
-        {
-          protocol: "tcp",
-          portRange: "80",
-          destinationAddresses: ["0.0.0.0/0", "::/0"],
-        },
-        {
-          protocol: "tcp",
-          portRange: "443",
-          destinationAddresses: ["0.0.0.0/0", "::/0"],
-        },
-        {
-          protocol: "udp",
-          portRange: "443",
           destinationAddresses: ["0.0.0.0/0", "::/0"],
         },
       ],
