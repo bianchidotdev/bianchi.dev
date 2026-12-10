@@ -1,16 +1,13 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 [tools]
+bun = "1"
 flyctl = "latest"
 
 # web deploy
 [tasks."web:deploy"]
 dir = "web"
-run = "fly deploy"
-
-[tasks."web:logs"]
-dir = "web"
-run = "fly logs"
+run = "bun run astro build && scp -r dist/* core@bianchidotdev:/srv/bianchi.dev/"
 
 [tasks."ntfy:deploy"]
 dir = "ntfy"
