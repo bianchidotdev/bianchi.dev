@@ -25,6 +25,11 @@
 		file_server
 	}
 
+	handle /.well-known/* {
+		root * /usr/share/caddy
+		file_server
+	}
+
 	handle {
 		# Enable Anubis anti-AI/scraper protection
 		anubis
