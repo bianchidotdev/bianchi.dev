@@ -1,14 +1,14 @@
 {
-    "name": "bianchidotdev",
-    "main": "index.ts",
-    "devDependencies": {
-        "@types/node": "^18",
-        "typescript": "^5.0.0"
-    },
-    "dependencies": {
-        "@1password/pulumi-onepassword": "^1.2.1",
-        "@pulumi/digitalocean": "^4.0.0",
-        "@pulumi/pulumi": "^3.113.0",
-        "@pulumi/std": "^2.3.3"
-    }
+  "name": "bianchidotdev",
+  "main": "index.ts",
+  "devDependencies": {
+    "@types/node": "^18",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@1password/pulumi-onepassword": "^1.2.1",
+    "@pulumi/digitalocean": "^4.0.0",
+    "@pulumi/pulumi": "^3.113.0",
+    "@pulumi/std": "^2.3.3"
+  }
 }

@@ -3,6 +3,7 @@
 [tools]
 bun = "1"
 flyctl = "latest"
+pulumi = "3"
 
 # web deploy
 [tasks."web:deploy"]
